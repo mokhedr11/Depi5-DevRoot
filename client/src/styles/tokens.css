@@ -1,0 +1,37 @@
+/* DARAK v2 design tokens. Faience teal #137C78, deep teal #0B4F4C, Ra-gold #D4A33A, stone #F6F0E3, agate #B5412B, ink #1D1B18. */
+:root {
+  --navy: #0B4F4C;        /* deep teal: dark surfaces, footer, sidebar (name kept for old components) */
+  --navy-2: #137C78;      /* faience teal: headings, hover, active */
+  --navy-3: #1B918C;
+  --teal-soft: #E3F0EE;
+  --gold: #D4A33A;        /* lines and details, never body text */
+  --gold-2: #E2B85C;
+  --gold-ink: #B5412B;    /* price / emphasis text -> agate */
+  --gold-soft: #F8EBC8;
+  --accent: #B5412B;      /* agate: actions and prices */
+  --accent-2: #9A3622;
+  --bg: #F6F0E3;
+  --card: #FFFFFF;
+  --ink: #1D1B18;
+  --muted: #5C574D;
+  --line: #E5DAC4;
+  --ok: #14683F;   --ok-soft: #E1F2E7;
+  --warn: #7A5410; --warn-soft: #FBEBCB;
+  --info: #0E5F5B; --info-soft: #D6EBE8;
+  --bad: #9B2C1B;  --bad-soft: #F8E1DA;
+
+  --r-control: 10px;
+  --r-card: 16px;
+  --r-pill: 999px;
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+
+  --shadow-sm: 0 2px 8px rgba(29, 27, 24, .07);
+  --shadow: 0 6px 24px rgba(29, 27, 24, .08);
+  --shadow-lg: 0 12px 30px rgba(29, 27, 24, .14);
+  --ring: 0 0 0 3px rgba(212, 163, 58, .5);
+  --ease: .18s ease;
+
+  --font-body: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+  --font-display: 'Reem Kufi', 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+}
