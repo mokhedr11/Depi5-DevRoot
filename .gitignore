@@ -3,3 +3,22 @@ client/dist/
 db/rems.sqlite
 server/uploads/
 .env
+
+# Local database backups
+db/*.backup
+*.sqlite
+*.db
+
+# Migration utilities - keep private
+MIGRATION-GUIDE-AR.txt
+inspect-tidb-data.js
+migrate-darak-to-tidb.js
+run-migration-apply.cmd
+run-migration-preview.cmd
+
+# Environment files
+.env.*
+!.env.example
+
+# Logs
+*.log

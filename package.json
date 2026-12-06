@@ -4,14 +4,16 @@
   "private": true,
   "description": "Real Estate Management System (REMS) - React + Node/Express + MySQL",
   "type": "commonjs",
-  "scripts": {
-    "dev:server": "node server/index.js",
-    "dev:client": "vite client",
-    "build": "vite build client",
-    "seed": "node server/seed.js",
-    "start": "node server/index.js",
-    "test": "node test-e2e.js"
-  },
+
+"scripts": {
+  "dev:server": "node --env-file=.env server/index.js",
+  "dev:client": "vite client",
+  "build": "vite build client",
+  "seed": "node --env-file=.env server/seed.js",
+  "start": "node --env-file=.env server/index.js",
+  "test": "node --env-file=.env test-e2e.js"
+}
+,
   "dependencies": {
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
     "@expo-google-fonts/reem-kufi": "^0.4.2",
@@ -23,7 +25,7 @@
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.5.0",
-    "mysql2": "^3.11.5",
+    "mysql2": "^3.26.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.0"
