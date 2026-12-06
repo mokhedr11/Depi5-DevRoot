@@ -4,7 +4,8 @@ export const v = {
   email: (x) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(x || '')) ? '' : 'vEmail'),
   phone: (x) => (/^\d{7,15}$/.test(String(x || '')) ? '' : 'vPhone'),
   password: (x) => (String(x || '').length >= 8 ? '' : 'vPassword'),
-  nationalId: (x) => (!x || /^\d{14}$/.test(String(x)) ? '' : 'vNationalId'),
+    nationalId: (x) => (!x || /^\d{14}$/.test(String(x)) ? '' : 'vNationalId'),
+  nationalIdReq: (x) => (/^\d{14}$/.test(String(x || '')) ? '' : 'vNationalId'), // required + 14 digits
   price: (x) => (Number(x) > 0 && Number(x) <= 10000000000 ? '' : 'vPrice'),
   minLen: (n) => (x) => (String(x || '').trim().length >= n ? '' : 'vTitle'),
   int: (max) => (x) => (x === '' || x === null || x === undefined || (Number.isInteger(Number(x)) && Number(x) >= 0 && Number(x) <= max) ? '' : 'vInt'),

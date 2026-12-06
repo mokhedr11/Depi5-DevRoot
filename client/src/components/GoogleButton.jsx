@@ -48,7 +48,9 @@ export function GoogleButton({ mode = 'login', onError }) {
             signIn(d.user, d.token);
             toast.success(t.welcomeToast(d.user.full_name.split(' ')[0]));
             const from = loc.state?.from;
-            nav(d.user.role === 'client' && from ? from : homeFor(d.user.role), { replace: true });
+                      const needsNid = d.user.role === 'client' && !d.user.national_id;
+            if (needsNid) toast.error(t.nidNeeded);
+            nav(needsNid ? '/profile' : d.user.role === 'client' && from ? from : homeFor(d.user.role), { replace: true });
           } catch (e) { onError?.(e.code === 'GOOGLE_NOT_CONFIGURED' ? t.googleSetup : errMsg(e) || t.googleFailed); }
         },
       });

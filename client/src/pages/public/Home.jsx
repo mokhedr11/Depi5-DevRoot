@@ -82,6 +82,13 @@ export default function Home() {
       <Journey />
       <Faq />
 
+         <section className="section">
+        <div className="cta-band cta-light">
+          <div><h2>{t.contactCtaTitle}</h2><p>{t.contactCtaSub}</p></div>
+          <Link className="btn btn-gold" to="/contact">{t.contactCtaBtn}</Link>
+        </div>
+      </section>
+
       <section className="section">
         <div className="cta-band">
           <div><h2>{t.ctaTitle}</h2><p>{t.ctaSub}</p></div>

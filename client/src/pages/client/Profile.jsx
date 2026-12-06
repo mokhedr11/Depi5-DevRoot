@@ -19,7 +19,7 @@ export default function Profile() {
 
   const [saveProfile, saving] = useBusy(async (e) => {
     e.preventDefault();
-    const ve = validate(f, { full_name: [v.required], phone: [v.phone], national_id: [v.nationalId] });
+    const ve = validate(f, { full_name: [v.required], phone: [v.phone], national_id: [user.role === 'client' ? v.nationalIdReq : v.nationalId] });
     setErrs(tr(ve));
     if (Object.keys(ve).length) return;
     try { updateUser(await authApi.updateMe(f)); toast.success(t.updated); }
@@ -45,10 +45,11 @@ export default function Profile() {
             <span className="avatar" style={{ width: 56, height: 56, fontSize: '1.4rem' }}>{initial(user.full_name)}</span>
             <div><b style={{ fontSize: '1.1rem' }}>{user.full_name}</b><div className="muted" dir="ltr" style={{ textAlign: 'start' }}>{user.email}</div><span className="pill role"><span className="dot" />{roleLabel}</span></div>
           </div>
+                   {user.role === 'client' && !user.national_id && <div className="alert err" role="alert" style={{ marginBottom: 14 }}>{t.nidNeeded}</div>}
           <form onSubmit={saveProfile} noValidate style={{ display: 'grid', gap: 14 }}>
             <Input id="pf-name" label={t.fullName} value={f.full_name} onChange={set('full_name')} error={errs.full_name} />
             <Input id="pf-phone" label={t.phone} inputMode="numeric" dir="ltr" value={f.phone} onChange={set('phone')} error={errs.phone} />
-            <Input id="pf-nid" label={t.nationalId} inputMode="numeric" dir="ltr" value={f.national_id} onChange={set('national_id')} error={errs.national_id} />
+            <Input id="pf-nid" label={t.nationalId} required={user.role === 'client'} help={user.role === 'client' ? t.nidRequiredHelp : undefined} inputMode="numeric" maxLength={14} dir="ltr" value={f.national_id} onChange={set('national_id')} error={errs.national_id} />
             <Input id="pf-addr" label={t.address} value={f.address} onChange={set('address')} error={errs.address} />
             <div><Button variant="gold" type="submit" busy={saving}>{t.save}</Button></div>
           </form>

@@ -68,4 +68,8 @@ export const adminApi = {
   logs: (params) => r('/audit-logs', { params }),
 };
 
+export const contactApi = {
+  send: (body) => r('/contact', { method: 'POST', body }),
+};
+
 export const healthApi = { get: () => r('/health') };

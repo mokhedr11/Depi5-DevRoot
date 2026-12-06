@@ -36,11 +36,15 @@ export function Login() {
       signIn(d.user, d.token);
       toast.success(t.welcomeToast(d.user.full_name.split(' ')[0]));
 
-      const from = loc.state?.from;
+       const from = loc.state?.from;
+      const needsNid = d.user.role === 'client' && !d.user.national_id;
+      if (needsNid) toast.error(t.nidNeeded);
       nav(
-        d.user.role === 'client' && from
-          ? from
-          : homeFor(d.user.role),
+        needsNid
+          ? '/profile'
+          : d.user.role === 'client' && from
+            ? from
+            : homeFor(d.user.role),
         { replace: true }
       );
     } catch (err) {
@@ -141,7 +145,7 @@ export function Register() {
       email: [v.email],
       phone: [v.phone],
       password: [v.password],
-      national_id: [v.nationalId]
+      national_id: [v.nationalIdReq]
     });
 
     const msgs = Object.fromEntries(
@@ -226,13 +230,15 @@ export function Register() {
           />
 
           <Input
-            id="r-nid"
+                 id="r-nid"
             label={t.nationalId}
+            required
             inputMode="numeric"
+            maxLength={14}
             value={f.national_id}
             onChange={set('national_id')}
             error={errs.national_id}
-            help={t.optional}
+            help={t.nidRequiredHelp}
             dir="ltr"
           />
 

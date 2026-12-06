@@ -16,7 +16,8 @@ function TopNav() {
   const out = () => { logout(); nav('/'); };
   const items = [
     ['/', t.home, true],
-    ['/search', t.search],
+        ['/search', t.search],
+    ['/contact', t.navContact],
     ...(user?.role === 'client' ? [['/favorites', t.favorites], ['/requests', t.myRequests], ['/payments', t.payments]] : []),
     ...(user?.role === 'agent' ? [['/agent', t.dashboard]] : []),
     ...(user?.role === 'admin' ? [['/admin', t.dashboard]] : []),
@@ -81,7 +82,8 @@ function Footer() {
         <nav aria-label={t.fHelp}>
           <h4>{t.fHelp}</h4>
           <Link to="/#journey">{t.fJourney}</Link>
-          <Link to="/#faq">{t.fFaq}</Link>
+                    <Link to="/#faq">{t.fFaq}</Link>
+          <Link to="/contact">{t.navContact}</Link>
           <Link to={user?.role === 'agent' ? '/agent' : '/login'}>{t.fAgentLogin}</Link>
         </nav>
       </div>

@@ -150,7 +150,7 @@ app.post('/api/auth/register', async (req, res) => {
   if (!isEmail(email || '')) details.push({ field: 'email', message: 'A valid email is required.' });
   if (!isPhone(String(phone || ''))) details.push({ field: 'phone', message: 'Phone must be digits only (7-15).' });
   if (!password || String(password).length < 8) details.push({ field: 'password', message: 'Password must be at least 8 characters.' });
-  if (national_id && !/^\d{14}$/.test(String(national_id))) details.push({ field: 'national_id', message: 'National ID must be 14 digits.' });
+  if (!/^\d{14}$/.test(String(national_id || ''))) details.push({ field: 'national_id', message: 'National ID is required and must be 14 digits.' });
   if (details.length) return err(res, 400, 'VALIDATION_ERROR', 'Please fix the highlighted fields.', details);
 
   const existing = await db.get('SELECT id FROM users WHERE email = ?', [email]);
@@ -218,6 +218,77 @@ app.post('/api/auth/google', async (req, res) => {
   res.json({ token: sign(user), user: safe });
 });
 
+/* ------------------------- contact form (Resend) ------------------------- */
+
+const CONTACT_TOPICS = {
+  general: 'استفسار عام', property: 'سؤال عن عقار', account: 'مشكلة في الحساب',
+  agent: 'وكيل عقاري', suggest: 'اقتراح أو شكوى',
+};
+const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const contactHits = new Map(); // ip -> [timestamps]; simple spam brake (resets when the server restarts)
+
+// POST /api/contact - public contact form. Sends the message to CONTACT_TO_EMAIL through Resend.
+app.post('/api/contact', async (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.status(201).json({ ok: true }); // honeypot filled = bot: pretend success, send nothing
+
+  const full_name = String(b.full_name || '').trim();
+  const email = String(b.email || '').trim();
+  const phone = String(b.phone || '').trim();
+  const message = String(b.message || '').trim();
+  const topic = CONTACT_TOPICS[b.topic] ? b.topic : 'general';
+
+  const details = [];
+  if (!full_name || full_name.length > 120) details.push({ field: 'full_name', message: 'Name is required (max 120 characters).' });
+  if (!isEmail(email) || email.length > 150) details.push({ field: 'email', message: 'A valid email is required.' });
+  if (phone && !isPhone(phone)) details.push({ field: 'phone', message: 'Phone must be digits only (7-15).' });
+  if (message.length < 10 || message.length > 2000) details.push({ field: 'message', message: 'Message must be 10 to 2000 characters.' });
+  if (details.length) return err(res, 400, 'VALIDATION_ERROR', 'Please fix the highlighted fields.', details);
+
+  // max 5 messages per IP every 15 minutes
+  const nowMs = Date.now();
+  const hits = (contactHits.get(req.ip) || []).filter((t0) => nowMs - t0 < 15 * 60 * 1000);
+  if (hits.length >= 5) return err(res, 429, 'TOO_MANY_MESSAGES', 'Too many messages. Try again later.');
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = process.env.CONTACT_TO_EMAIL;
+  if (!apiKey || !to) return err(res, 503, 'CONTACT_NOT_CONFIGURED', 'The contact form is not configured yet.');
+  const from = process.env.CONTACT_FROM_EMAIL || 'DARAK <onboarding@resend.dev>';
+
+  const label = CONTACT_TOPICS[topic];
+  const row = (k, v2) => `<tr><td style="padding:8px 12px;background:#F6F0E3;font-weight:700;width:130px;border-bottom:1px solid #E5DAC4">${k}</td><td style="padding:8px 12px;border-bottom:1px solid #E5DAC4">${v2}</td></tr>`;
+  const html = `
+    <div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #E5DAC4;border-radius:12px;overflow:hidden">
+      <div style="background:#0B4F4C;color:#F6F0E3;padding:16px 20px;border-bottom:3px solid #D4A33A;font-size:18px;font-weight:700">دارك | رسالة جديدة من نموذج التواصل</div>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;color:#1D1B18">
+        ${row('الاسم', escHtml(full_name))}
+        ${row('الإيميل', `<a href="mailto:${escHtml(email)}">${escHtml(email)}</a>`)}
+        ${row('الهاتف', phone ? escHtml(phone) : '—')}
+        ${row('الموضوع', escHtml(label))}
+      </table>
+      <div style="padding:16px 20px;font-size:15px;line-height:1.8;white-space:pre-wrap;color:#1D1B18">${escHtml(message)}</div>
+    </div>`;
+  const text = `الاسم: ${full_name}\nالإيميل: ${email}\nالهاتف: ${phone || '-'}\nالموضوع: ${label}\n\n${message}`;
+
+  let r;
+  try {
+    r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from, to: [to], reply_to: email, subject: `[دارك] ${label} - ${full_name}`, html, text }),
+    });
+  } catch (e) {
+    console.error('[contact] could not reach Resend:', e.message);
+    return err(res, 502, 'CONTACT_SEND_FAILED', 'Could not send your message. Please try again later.');
+  }
+  if (!r.ok) {
+    console.error('[contact] Resend rejected the email:', r.status, await r.text().catch(() => ''));
+    return err(res, 502, 'CONTACT_SEND_FAILED', 'Could not send your message. Please try again later.');
+  }
+  hits.push(nowMs); contactHits.set(req.ip, hits);
+  res.status(201).json({ ok: true });
+});
+
 // POST /api/auth/logout - stateless JWT; client drops the token
 app.post('/api/auth/logout', authRequired, (req, res) => res.status(204).end());
 
@@ -240,6 +311,7 @@ app.patch('/api/auth/me', authRequired, async (req, res) => {
   const details = [];
   if (!m.full_name || m.full_name.length > 120) details.push({ field: 'full_name', message: 'Name is required (max 120 characters).' });
   if (!isPhone(m.phone)) details.push({ field: 'phone', message: 'Phone must be digits only (7-15).' });
+  if (cur.role === 'client' && !m.national_id) details.push({ field: 'national_id', message: 'National ID is required.' });
   if (m.national_id && !/^\d{14}$/.test(m.national_id)) details.push({ field: 'national_id', message: 'National ID must be 14 digits.' });
   if (m.address && m.address.length > 255) details.push({ field: 'address', message: 'Address max 255 characters.' });
   if (details.length) return err(res, 400, 'VALIDATION_ERROR', 'Please fix the highlighted fields.', details);
@@ -462,7 +534,9 @@ app.patch('/api/properties/:id/images/:imageId/cover', authRequired, requireRole
 
 // POST /api/purchase-requests - UC2 (client)
 app.post('/api/purchase-requests', authRequired, requireRole('client'), async (req, res) => {
-  const { propertyId, note } = req.body || {};
+    const { propertyId, note } = req.body || {};
+  const me = await db.get('SELECT national_id FROM users WHERE id = ?', [req.user.id]);
+  if (!me || !me.national_id) return err(res, 403, 'PROFILE_INCOMPLETE', 'Add your National ID in your profile before sending a request.');
   if (!propertyId) return err(res, 400, 'VALIDATION_ERROR', 'propertyId is required.');
   if (note && String(note).length > 500)
     return err(res, 400, 'VALIDATION_ERROR', 'Note max 500 characters.', [{ field: 'note', message: 'Max 500 characters.' }]);

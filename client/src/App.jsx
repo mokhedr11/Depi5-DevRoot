@@ -13,6 +13,7 @@ import { Register } from './pages/public/Auth';
 const Home = lazy(() => import('./pages/public/Home'));
 const Search = lazy(() => import('./pages/public/Search'));
 const PropertyDetails = lazy(() => import('./pages/public/PropertyDetails'));
+const Contact = lazy(() => import('./pages/public/Contact'));
 const AuthLogin = lazy(() => import('./pages/public/Auth').then((m) => ({ default: m.Login })));
 const MyRequests = lazy(() => import('./pages/client/MyRequests'));
 const MyInstallments = lazy(() => import('./pages/client/MyInstallments'));
@@ -81,6 +82,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/search" element={<Search />} />
             <Route path="/properties/:id" element={<PropertyDetails />} />
+           <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<Register />} />
 

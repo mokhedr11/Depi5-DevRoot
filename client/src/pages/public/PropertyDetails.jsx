@@ -23,7 +23,10 @@ function RequestModal({ p, onClose }) {
     try {
       await requestApi.create({ propertyId: p.id, note: note.trim() || undefined });
       toast.success(t.requestSent); onClose(); nav('/requests');
-    } catch (err) { setError(errMsg(err)); }
+       } catch (err) {
+      if (err.code === 'PROFILE_INCOMPLETE') { toast.error(errMsg(err)); onClose(); nav('/profile'); return; }
+      setError(errMsg(err));
+    }
   });
   return (
     <Modal onClose={onClose} label={t.requestTitle}>

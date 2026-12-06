@@ -56,6 +56,22 @@ export const arExtra = {
   reportDoc: 'تقرير دارك', generatedAt: 'تاريخ الإصدار', summary: 'الملخص', metric: 'المؤشر', value: 'القيمة',
   totalProps: 'إجمالي العقارات', trxList: 'قائمة المعاملات', trxNum: 'رقم المعاملة', pageWord: 'صفحة', ofWord: 'من',
   propValue: 'قيمة العقارات', sheetSummary: 'الملخص', sheetProps: 'العقارات', sheetPays: 'المدفوعات', sheetClients: 'العملاء', sheetTrx: 'المعاملات',
+
+    // ---- contact form + required national id ----
+  navContact: 'تواصل معنا', contactTitle: 'تواصل معنا', contactSub: 'عندك سؤال أو اقتراح أو مشكلة؟ ابعتلنا ورسالتك توصل لفريق دارك.',
+  cName: 'الاسم', cEmail: 'البريد الإلكتروني', cPhone: 'رقم الهاتف (اختياري)', cTopic: 'موضوع الرسالة', cMessage: 'رسالتك',
+  cMessagePh: 'اكتب تفاصيل سؤالك أو مشكلتك...', cSend: 'إرسال الرسالة',
+  topic_general: 'استفسار عام', topic_property: 'سؤال عن عقار', topic_account: 'مشكلة في الحساب', topic_agent: 'أنا وكيل عقاري', topic_suggest: 'اقتراح أو شكوى',
+  contactSent: 'وصلتنا رسالتك', contactSentSub: 'هنرد عليك على الإيميل اللي كتبته.', contactAgain: 'ابعت رسالة تانية',
+  vMsgShort: 'الرسالة لازم تكون 10 أحرف على الأقل.',
+  contactInfoTitle: 'طرق تانية للوصول لينا', contactReplyNote: 'بنرد على الإيميل اللي بتكتبه في النموذج.',
+  contactTrack: 'لو عندك طلب شغال، تابعه من', contactFaqLink: 'شوف الأسئلة اللي بتتكرر',
+  contactCtaTitle: 'لسه عندك سؤال؟', contactCtaSub: 'ابعتلنا رسالة وهنرد عليك.', contactCtaBtn: 'تواصل معنا',
+  err_CONTACT_NOT_CONFIGURED: 'نموذج التواصل غير مفعّل حالياً. حاول بعدين.',
+  err_CONTACT_SEND_FAILED: 'تعذّر إرسال الرسالة. حاول مرة أخرى بعد شوية.',
+  err_TOO_MANY_MESSAGES: 'بعتّ رسائل كتير. جرّب بعد شوية.',
+  err_PROFILE_INCOMPLETE: 'لازم تضيف الرقم القومي في ملفك الشخصي قبل ما تبعت طلب.',
+  nidNeeded: 'الرقم القومي مطلوب. أضفه علشان تقدر تبعت طلبات شراء.', nidRequiredHelp: 'مطلوب، 14 رقم',
 };
 export const enExtra = {
   brand: 'DARAK', tagline: 'The key to your home, in your hand', authBtn: 'Sign in', city: 'Tanta, Egypt',
@@ -106,4 +122,20 @@ export const enExtra = {
   reportDoc: 'DARAK report', generatedAt: 'Generated on', summary: 'Summary', metric: 'Metric', value: 'Value',
   totalProps: 'Total properties', trxList: 'Transactions', trxNum: 'Transaction', pageWord: 'Page', ofWord: 'of',
   propValue: 'Portfolio value', sheetSummary: 'Summary', sheetProps: 'Properties', sheetPays: 'Payments', sheetClients: 'Clients', sheetTrx: 'Transactions',
+
+    // ---- contact form + required national id ----
+  navContact: 'Contact', contactTitle: 'Contact us', contactSub: 'Have a question, suggestion or problem? Send us a message and it reaches the DARAK team.',
+  cName: 'Name', cEmail: 'Email', cPhone: 'Phone (optional)', cTopic: 'Topic', cMessage: 'Your message',
+  cMessagePh: 'Write the details of your question or problem...', cSend: 'Send message',
+  topic_general: 'General question', topic_property: 'About a property', topic_account: 'Account problem', topic_agent: 'I am an agent', topic_suggest: 'Suggestion or complaint',
+  contactSent: 'We got your message', contactSentSub: 'We will reply to the email you entered.', contactAgain: 'Send another message',
+  vMsgShort: 'The message must be at least 10 characters.',
+  contactInfoTitle: 'Other ways to reach us', contactReplyNote: 'We reply to the email you enter in the form.',
+  contactTrack: 'Have an open request? Follow it in', contactFaqLink: 'Read the common questions',
+  contactCtaTitle: 'Still have a question?', contactCtaSub: 'Send us a message and we will get back to you.', contactCtaBtn: 'Contact us',
+  err_CONTACT_NOT_CONFIGURED: 'The contact form is not enabled yet. Please try later.',
+  err_CONTACT_SEND_FAILED: 'We could not send your message. Please try again shortly.',
+  err_TOO_MANY_MESSAGES: 'You sent too many messages. Try again in a while.',
+  err_PROFILE_INCOMPLETE: 'Add your National ID to your profile before sending a request.',
+  nidNeeded: 'National ID is required. Add it so you can send purchase requests.', nidRequiredHelp: 'Required, 14 digits',
 };
