@@ -278,6 +278,15 @@ https://github.com/mokhedr11/Depi5-DevRoot
 
 ---
 
+## Team Members | أعضاء الفريق
+
+This project was developed collaboratively by:
+
+1. **Mohamed Ahmed Mohamed Abdelmegid Badawy Khedr**
+2. **Youssef Ahmed Saeed Mahmoud**
+3. **Ahmed Abd Elzaher Hasan Ahmed**
+4. **Mohammed Reda Mohammed Arous**
+
 ## 12. Project Information | معلومات المشروع
 
 **Project Name:** DARAK
